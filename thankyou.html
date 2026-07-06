@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Ushika 💛</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --dawn:#FFF3E4;
+    --peach:#FFD9B8;
+    --berry:#5C2A3E;
+    --rose:#C96480;
+    --gold:#F2A93B;
+    --cream:#FFFBF5;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    font-family:'Nunito',sans-serif;
+    background:linear-gradient(180deg,#FFE8D1 0%,var(--dawn) 45%,var(--cream) 100%);
+    display:flex;align-items:center;justify-content:center;
+    overflow:hidden;color:var(--berry);
+  }
+
+  /* rising sun */
+  .sun{
+    position:fixed;left:50%;transform:translateX(-50%);
+    bottom:-140px;width:260px;height:260px;border-radius:50%;
+    background:radial-gradient(circle at 50% 35%, #FFE29A 0%, var(--gold) 55%, #F08A3C 100%);
+    filter:blur(2px);opacity:.55;z-index:0;
+    animation:sunrise 5s ease-out forwards;
+  }
+  @keyframes sunrise{to{bottom:-60px;opacity:.75;}}
+
+  /* floating hearts */
+  .heart{
+    position:fixed;bottom:-40px;font-size:22px;z-index:1;
+    animation:floatUp linear infinite;opacity:0;
+  }
+  @keyframes floatUp{
+    0%{transform:translateY(0) rotate(0deg);opacity:0;}
+    12%{opacity:.85;}
+    100%{transform:translateY(-110vh) rotate(24deg);opacity:0;}
+  }
+
+  .scene{position:relative;z-index:2;perspective:1400px;padding:18px;width:100%;max-width:420px;}
+
+  .card{
+    position:relative;width:100%;min-height:560px;
+    transform-style:preserve-3d;
+    transition:transform 1.1s cubic-bezier(.4,.1,.15,1);
+    cursor:pointer;
+  }
+  .card.open{transform:rotateY(180deg);}
+
+  .face{
+    position:absolute;inset:0;border-radius:26px;
+    backface-visibility:hidden;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    box-shadow:0 24px 60px rgba(92,42,62,.22);
+    padding:36px 28px;text-align:center;
+  }
+
+  /* front of card */
+  .front{
+    background:linear-gradient(160deg,var(--rose) 0%,#A24463 60%,var(--berry) 100%);
+    color:var(--cream);
+  }
+  .front .env{
+    font-size:74px;animation:bob 2.6s ease-in-out infinite;
+    filter:drop-shadow(0 10px 16px rgba(0,0,0,.25));
+  }
+  @keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
+  .front h1{
+    font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;
+    font-size:40px;line-height:1.15;margin-top:22px;letter-spacing:.5px;
+  }
+  .front .tap{
+    margin-top:34px;font-size:14px;letter-spacing:3px;text-transform:uppercase;
+    opacity:.85;animation:pulse 1.8s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{opacity:.55;}50%{opacity:1;}}
+
+  /* back of card */
+  .back{
+    background:var(--cream);transform:rotateY(180deg);
+    border:1px solid #F3DCC8;justify-content:flex-start;padding-top:44px;
+  }
+  .back .tiffin{
+    font-size:56px;position:relative;line-height:1;
+  }
+  .steam{
+    position:absolute;top:-26px;left:50%;font-size:20px;opacity:0;color:var(--rose);
+    animation:steam 3s ease-in-out infinite;
+  }
+  .steam.s2{animation-delay:1s;margin-left:-18px;}
+  .steam.s3{animation-delay:2s;margin-left:14px;}
+  @keyframes steam{
+    0%{transform:translate(-50%,8px) scale(.7);opacity:0;}
+    35%{opacity:.7;}
+    100%{transform:translate(-50%,-26px) scale(1.15);opacity:0;}
+  }
+  .back h2{
+    font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;
+    font-size:33px;color:var(--berry);margin-top:16px;
+  }
+  .msg{
+    margin-top:18px;font-size:16.5px;line-height:1.75;color:#6E4453;max-width:320px;
+  }
+  .msg p{opacity:0;transform:translateY(14px);animation:reveal .9s ease forwards;}
+  .card.open .msg p:nth-child(1){animation-delay:.9s;}
+  .card.open .msg p:nth-child(2){animation-delay:1.7s;}
+  .card.open .msg p:nth-child(3){animation-delay:2.5s;}
+  .msg p + p{margin-top:14px;}
+  @keyframes reveal{to{opacity:1;transform:translateY(0);}}
+  .sign{
+    margin-top:26px;font-family:'Cormorant Garamond',serif;font-style:italic;
+    font-size:24px;color:var(--rose);opacity:0;
+  }
+  .card.open .sign{animation:reveal .9s ease forwards;animation-delay:3.3s;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.01s !important;animation-iteration-count:1 !important;transition-duration:.3s !important;}
+    .heart{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="sun"></div>
+
+<div class="scene">
+  <div class="card" id="card" onclick="this.classList.toggle('open'); burst();">
+    <div class="face front">
+      <div class="env">💌</div>
+      <h1>For my dear<br>Ushika</h1>
+      <div class="tap">Tap to open</div>
+    </div>
+    <div class="face back">
+      <div class="tiffin">🍱<span class="steam">♨</span><span class="steam s2">♨</span><span class="steam s3">♨</span></div>
+      <h2>मायालु Ushika</h2>
+      <div class="msg">
+        <p>I'm sorry for upsetting you. You mean the world to me and seeing you angry makes my whole day feel incomplete.</p>
+        <p>Thank you for the healthy breakfast you made and the lunch you packed for me yesterday. It was so delicious, and your care was in every bite.</p>
+        <p>It reminded me how lucky I am to have you as my wife. Please smile again, my heart misses it. 💛</p>
+      </div>
+      <div class="sign">Always yours, Sudip ❤️</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ambient floating hearts
+  const emojis = ['❤️','💛','🌸','💕'];
+  for (let i = 0; i < 14; i++){
+    const h = document.createElement('div');
+    h.className = 'heart';
+    h.textContent = emojis[i % emojis.length];
+    h.style.left = (5 + Math.random()*90) + 'vw';
+    h.style.animationDuration = (7 + Math.random()*7) + 's';
+    h.style.animationDelay = (Math.random()*8) + 's';
+    h.style.fontSize = (16 + Math.random()*16) + 'px';
+    document.body.appendChild(h);
+  }
+  // heart burst when opened
+  function burst(){
+    for (let i = 0; i < 10; i++){
+      const b = document.createElement('div');
+      b.className = 'heart';
+      b.textContent = '❤️';
+      b.style.left = (35 + Math.random()*30) + 'vw';
+      b.style.bottom = '30vh';
+      b.style.animationDuration = (3 + Math.random()*2) + 's';
+      b.style.animationDelay = '0s';
+      document.body.appendChild(b);
+      setTimeout(()=>b.remove(), 6000);
+    }
+  }
+</script>
+</body>
+</html>
